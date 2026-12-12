@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A benchmark and diagnostic study of latent communication in multi-agent LLM systems, evaluating seven methods across shared-input and private-evidence settings.">
+  <meta name="citation_title" content="LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems">
+  <meta name="citation_author" content="Tao, Yicheng">
+  <meta name="citation_author" content="Wang, Yitian">
+  <meta name="citation_author" content="Liu, Haotian">
+  <meta name="citation_author" content="Xu, Hongteng">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_pdf_url" content="https://timechess.github.io/LatentCommBench/static/pdfs/latentcommbench.pdf">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LatentCommBench">
+  <meta property="og:description" content="Benchmarking and diagnosing latent communication in multi-agent LLM systems.">
+  <meta property="og:image" content="https://timechess.github.io/LatentCommBench/static/images/main.png">
+  <title>LatentCommBench</title>
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/template.css">
+  <link rel="stylesheet" href="static/css/project-page.css">
+</head>
+<body>
+  <main>
+    <section class="hero paper-hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop has-text-centered">
+          <h1 class="title publication-title">LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems</h1>
+          <p class="authors">Yicheng Tao<sup>1</sup>, Yitian Wang<sup>1</sup>, Haotian Liu<sup>1</sup>, Hongteng Xu<sup>1,2,3,*</sup></p>
+          <p class="affiliations"><sup>1</sup>Gaoling School of Artificial Intelligence, Renmin University of China<br>
+            <sup>2</sup>Beijing Key Laboratory of Research on Large Models and Intelligent Governance<br>
+            <sup>3</sup>Engineering Research Center of Next-Generation Intelligent Search and Recommendation, MOE<br><sup>*</sup>Corresponding author</p>
+          <p class="paper-note">arXiv:2612.03355 · 2026</p>
+          <div class="buttons is-centered paper-links">
+            <a class="button is-dark" href="static/pdfs/latentcommbench.pdf"><span>Paper</span></a>
+            <a class="button is-dark" href="https://arxiv.org/abs/2612.03355v1"><span>arXiv</span></a>
+            <a class="button is-dark" href="https://github.com/timechess/LatentCommBench"><span>Code</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section figure-section">
+      <div class="container is-max-desktop">
+        <figure>
+          <img class="main-figure" src="static/images/main.png" alt="LatentCommBench evaluation protocols, benchmark results, and four diagnosed failure mechanisms">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section abstract-section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Abstract</h2>
+        <div class="content abstract-copy">
+          <p>While latent communication allows agents built on large language models to exchange hidden states or key-value caches instead of decoded text, its advantage over single-model inference and text communication remains unclear. Although existing studies report accuracy gains and speedups, these gains are difficult to interpret, primarily because the evaluations lack consistent reference baselines, unified cost accounting, and causal attribution of message content. In this study, we introduce <strong>LatentCommBench</strong>, an evaluation benchmark with targeted mechanism analyses that compares seven representative training-free and learned latent communication methods. Experiments are conducted in two distinct settings: <strong>shared-input collaboration</strong> and <strong>private-evidence transfer</strong>. Specifically, we report task performance together with end-to-end latency and communication payload, thereby placing accuracy and efficiency under a unified accounting. Under these controlled comparisons, no latent method surpasses the single-model or text-based baselines in average score in either setting, and the top-performing learned interface trails text communication between the same agents by 11.81 points while transmitting approximately 12,700 times its payload. Furthermore, targeted mechanism analyses identify four factors that partially explain these shortfalls, i.e., receivers that largely ignore sample-specific message content, contextual contamination from transferred caches, numerical fragility of continuous recursion, and a low signal-to-noise ratio of the transmitted evidence. These findings call for text-anchored and causally verified evaluation of latent communication in scenarios where multi-agent collaboration is itself beneficial, and provide guidance for designing future latent channels.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Main Results</h2>
+        <h3 class="title is-4 table-heading">Shared-Input Collaboration</h3>
+        <div class="table-wrap">
+          <table class="table is-fullwidth results-table">
+            <colgroup><col class="workflow-col"><col class="method-col"><col class="score-col"><col class="latency-col"><col class="payload-col"></colgroup>
+            <thead><tr><th>Workflow</th><th>Method</th><th class="numeric">Avg. score (%)</th><th class="numeric">Latency (s)</th><th class="numeric">Payload</th></tr></thead>
+            <tbody>
+              <tr class="reference-row"><td>Single model</td><td>Qwen3-1.7B</td><td class="numeric">70.20</td><td class="numeric">0.74 s</td><td class="numeric">—</td></tr>
+              <tr class="reference-row"><td>Single model</td><td>Qwen3-4B</td><td class="numeric">82.11</td><td class="numeric">1.07 s</td><td class="numeric">—</td></tr>
+              <tr><td>Four agents · 1.7B</td><td>TextMAS</td><td class="numeric">67.85</td><td class="numeric">4.82 s</td><td class="numeric">12.11 KiB</td></tr>
+              <tr><td>Four agents · 1.7B</td><td>LatentMAS</td><td class="numeric">33.33</td><td class="numeric">2.14 s</td><td class="numeric">126.62 MiB</td></tr>
+              <tr><td>Four agents · 1.7B</td><td>KITE</td><td class="numeric">59.96</td><td class="numeric">1.03 s</td><td class="numeric">4.52 MiB</td></tr>
+              <tr class="text-row"><td>Two agents · 4B → 1.7B</td><td>TextMAS</td><td class="numeric">81.27</td><td class="numeric">1.28 s</td><td class="numeric">1.37 KiB</td></tr>
+              <tr><td>Two agents · 4B → 1.7B</td><td>C2C</td><td class="numeric">66.81</td><td class="numeric">0.49 s</td><td class="numeric">13.28 MiB</td></tr>
+              <tr><td>Two agents · 4B → 1.7B</td><td>DenseComm</td><td class="numeric">69.45</td><td class="numeric">0.59 s</td><td class="numeric">17.03 MiB</td></tr>
+              <tr><td>Two agents · 4B → 1.7B</td><td>Draft-KV</td><td class="numeric">64.00</td><td class="numeric">1.33 s</td><td class="numeric">7.71 MiB</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="title is-4 table-heading">Private-Evidence Transfer</h3>
+        <div class="table-wrap">
+          <table class="table is-fullwidth results-table">
+            <colgroup><col class="workflow-col"><col class="method-col"><col class="score-col"><col class="latency-col"><col class="payload-col"></colgroup>
+            <thead><tr><th>Workflow</th><th>Method</th><th class="numeric">Avg. F1</th><th class="numeric">Latency (s)</th><th class="numeric">Payload</th></tr></thead>
+            <tbody>
+              <tr class="reference-row"><td>Full context</td><td>Single</td><td class="numeric">42.10</td><td class="numeric">1.25 s</td><td class="numeric">—</td></tr>
+              <tr class="text-row"><td>Two senders → receiver</td><td>TextMAS</td><td class="numeric">40.40</td><td class="numeric">9.29 s</td><td class="numeric">6.47 KiB</td></tr>
+              <tr><td>Two senders → receiver</td><td>LatentMAS</td><td class="numeric">20.65</td><td class="numeric">2.63 s</td><td class="numeric">393.51 MiB</td></tr>
+              <tr><td>Two senders → receiver</td><td>KITE</td><td class="numeric">8.03</td><td class="numeric">0.62 s</td><td class="numeric">10.99 MiB</td></tr>
+              <tr><td>Two senders → receiver</td><td>KVComm</td><td class="numeric">25.80</td><td class="numeric">0.87 s</td><td class="numeric">197.56 MiB</td></tr>
+              <tr><td>Two senders → receiver</td><td>CacheBack</td><td class="numeric">31.71</td><td class="numeric">1.28 s</td><td class="numeric">6.72 MiB</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section findings-section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">What We Learn</h2>
+        <div class="columns is-multiline">
+          <div class="column is-half"><article class="finding"><h3>Start with tasks that need collaboration</h3><p>When one model already sees the full problem, adding agents creates little structural advantage. Latent channels should be tested where agents hold complementary private evidence, bring different capabilities, or work through long workflows in which token decoding is a real bottleneck.</p></article></div>
+          <div class="column is-half"><article class="finding"><h3>Text is a meaningful reference point</h3><p>Natural-language reports let a receiver use sender guidance while keeping the transferred content compact and inspectable. A latent method's speed alone does not establish practical value; comparisons need both a capable single model and a matched text workflow.</p></article></div>
+          <div class="column is-half"><article class="finding"><h3>Measure whether the message matters</h3><p>Accuracy changes alone cannot show that a receiver used the example-specific message. Zero, noise, and cross-example swap interventions reveal whether the transmitted content itself contributes to the answer.</p></article></div>
+          <div class="column is-half"><article class="finding"><h3>Filter evidence and control latent steps</h3><p>Query-guided selection helps, but fixed-ratio cache pruning still carries many distractors. Unsupervised latent reasoning can also damage receiver computation, while recursive updates amplify precision differences. Dynamic evidence gating and explicit supervision are promising directions.</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section citation-section" id="citation">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3">BibTeX</h2>
+        <div class="citation-toolbar"><button class="button is-small is-dark" id="copy-citation" type="button">Copy BibTeX</button></div>
+        <pre id="citation-text"><code>@misc{tao2026latentcommbench,
+  title = {{LatentCommBench}: Benchmarking and Diagnosing Latent Communication in Multi-Agent {LLM} Systems},
+  author = {Yicheng Tao and Yitian Wang and Haotian Liu and Hongteng Xu},
+  year = {2026},
+  eprint = {2612.03355},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="content has-text-centered">
+      <p>Built with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, adapted from <a href="https://nerfies.github.io/">Nerfies</a>. Template content is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('copy-citation').addEventListener('click', async function () {
+      const text = document.querySelector('#citation-text code').textContent;
+      await navigator.clipboard.writeText(text);
+      this.textContent = 'Copied';
+      window.setTimeout(() => { this.textContent = 'Copy BibTeX'; }, 1600);
+    });
+  </script>
+</body>
+</html>

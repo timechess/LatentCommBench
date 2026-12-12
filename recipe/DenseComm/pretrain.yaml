@@ -1,0 +1,50 @@
+# DenseComm Phase I (cache reconstruction), paper budget: 30k steps, 500k OpenHermes pool.
+recipe: recipe.DenseComm.recipe:Recipe
+agents:
+  sender:
+    model: models/Qwen3-4B
+    device: cuda:0
+    dtype: bfloat16
+    options: {chat_template_kwargs: {enable_thinking: false}}
+  receiver:
+    model: models/Qwen3-1.7B
+    device: cuda:0
+    dtype: bfloat16
+    options: {chat_template_kwargs: {enable_thinking: false}}
+options:
+  workflow: fusion
+  benchmark: null
+  seed: 0
+  max_new_tokens: 2048
+  sender_tokens: 2048
+  temperature: 0
+  top_p: 1
+  expansion: 16
+  context_mode: aware
+seed: 42
+training:
+  objective: cache_reconstruction
+  lr: 0.001
+  weight_decay: 0.01
+  grad_clip: 1.0
+  micro_batch: 4
+  effective_batch: 32
+  schedule: linear
+  warmup_steps: 1000
+  max_steps: 30000
+  max_input_tokens: 2048
+  answer_tokens: 1024
+  validation_seed: 42
+  eval_every: 500
+  generation_samples: 0
+  selection_metric: total
+  save_optimizer: true
+data:
+  source: data/OpenHermes-2.5/openhermes2_5.json
+  prepared: data/pretrain/densecomm
+  train_examples: 500000
+  validation_examples: 128
+output:
+  root: outputs/pretraining/DenseComm
+runtime:
+  gpus: '1,4'

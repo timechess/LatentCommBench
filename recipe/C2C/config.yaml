@@ -1,0 +1,12 @@
+protocol: no-thinking
+seed: 42
+warmup: 1
+batch_size: 32
+max_batch_tokens: 0
+recipe: recipe.C2C.recipe:Recipe
+options: {max_new_tokens: 2048, sender_tokens: 2048, hidden: 1024, intermediate: 1024, depth: 3, dropout: 0.1, mapping: last_aligned, alignment_enabled: false, alignment_strategy: first}
+matrix:
+  settings: [shared]
+  pairs: [4B-1.7B]
+  checkpoint: fuse
+  stage: posttrained

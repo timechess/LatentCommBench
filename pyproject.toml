@@ -1,0 +1,29 @@
+[project]
+name = "latentcommbench"
+version = "0.1.0"
+description = "Unified evaluation of latent communication between frozen language models"
+readme = "README.md"
+authors = [
+    { name = "timechess", email = "tyc221@ruc.edu.cn" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "evalplus==0.3.1",
+    "datasets>=5.0.1",
+    "math-verify>=0.8.0",
+    "tensorboard>=2.21.0",
+    "pyyaml>=6.0.2",
+    "torch>=2.14.0",
+    "transformers>=5.17.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.18,<0.10.0"]
+build-backend = "uv_build"
+
+# Only EvalPlus's local checker is used; generation clients pull incompatible protobuf pins.
+[[tool.uv.dependency-metadata]]
+name = "evalplus"
+version = "0.3.1"
+requires-dist = ["numpy>=1.19.5", "psutil>=5.9.0", "datasets>=2.21.0",
+                 "appdirs>=1.4.4", "tempdir>=0.7.1", "wget>=3.2"]

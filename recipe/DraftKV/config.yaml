@@ -1,0 +1,13 @@
+protocol: no-thinking
+display_name: Draft-KV
+seed: 42
+warmup: 1
+batch_size: 32
+max_batch_tokens: 0
+recipe: recipe.DraftKV.recipe:Recipe
+options: {max_new_tokens: 2048, sender_tokens: 512, source_layers: [23, 26, 29, 32], target_layers: [16, 19, 21, 23]}
+matrix:
+  settings: [shared]
+  pairs: [4B-1.7B]
+  checkpoint: draft
+  stage: stage3

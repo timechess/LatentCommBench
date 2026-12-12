@@ -1,0 +1,25 @@
+protocol: no-thinking
+display_name: Draft-KV
+seed: 42
+warmup: 1
+batch_size: 32
+max_batch_tokens: 0
+recipe: recipe.DraftKV.recipe:Recipe
+options:
+  max_new_tokens: 2048
+  sender_tokens: 512
+  source_layers: [23, 26, 29, 32]
+  target_layers: [9, 11, 12, 13]
+matrix:
+  settings: [shared]
+  pairs: [qwen3-4b--llama3.2-1b]
+  models:
+    qwen3-4b--llama3.2-1b:
+      sender:
+        model: models/Qwen3-4B
+        options: {chat_template_kwargs: {enable_thinking: false}}
+      receiver:
+        model: models/Llama-3.2-1B-Instruct
+        options: {chat_template_kwargs: {date_string: 26 Jul 2024}}
+  checkpoint: draft
+  checkpoint_path: outputs/posttraining/DraftKV/qwen3-4b--llama3.2-1b/train/best.ckpt

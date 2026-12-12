@@ -1,0 +1,17 @@
+protocol: no-thinking
+seed: 42
+warmup: 1
+batch_size: 32
+max_batch_tokens: 0
+recipe: recipe.baselines.recipe:Text
+options: {max_new_tokens: 2048, sender_tokens: 2048}
+matrix:
+  settings: [shared]
+  pairs: [llama3.2-1b--llama3.2-1b]
+  models:
+    llama3.2-1b--llama3.2-1b:
+      sender: &llama
+        model: models/Llama-3.2-1B-Instruct
+        options: {chat_template_kwargs: {date_string: 26 Jul 2024}}
+      receiver: *llama
+  workflow: sequential

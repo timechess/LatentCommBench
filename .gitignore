@@ -1,0 +1,51 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+vendor/
+models/
+
+# Downloaded data and evaluation artifacts
+/data/
+/outputs/
+
+# Local experiment archive and compatibility manifests
+/local/
+
+# Generated documentation
+/site/
+.venv-docs/
+.venv-latentmas/
+
+# Local manuscript, plotting workspaces and exports
+/docs/
+/plot/
+/plot_muco/
+/*.tex
+/*.pdf
+/*.png
+/private.json
+/shared.json
+__MACOSX/
+.DS_Store
+
+# Local configuration, caches, weights and logs
+.env
+.env.*
+!.env.example
+.aws/
+.agents/
+.codex/
+.ruff_cache/
+.pytest_cache/
+*.log
+*.pt
+*.ckpt
+*.safetensors

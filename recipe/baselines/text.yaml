@@ -1,0 +1,13 @@
+protocol: no-thinking
+seed: 42
+warmup: 1
+batch_size: 32
+max_batch_tokens: 0
+recipe: recipe.baselines.recipe:Text
+options: {max_new_tokens: 2048, sender_tokens: 2048}
+matrix:
+  settings: [shared, private]
+  pairs:
+    shared: [1.7B-1.7B]
+    private: [4B-4B]
+  workflow: sequential

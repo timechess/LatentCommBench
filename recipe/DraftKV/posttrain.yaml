@@ -1,0 +1,40 @@
+recipe: recipe.DraftKV.recipe:Recipe
+agents:
+  sender:
+    model: models/Qwen3-4B
+    options: {chat_template_kwargs: {enable_thinking: false}}
+  receiver:
+    model: models/Qwen3-1.7B
+    options: {chat_template_kwargs: {enable_thinking: false}}
+options:
+  source_layers: [23, 26, 29, 32]
+  target_layers: [16, 19, 21, 23]
+  mc_training: true
+  draft_cache: data/posttrain/arc-official/draftkv-qwen3-4b-reasoning
+shared_data: data/posttrain/arc-official
+initial_checkpoint: outputs/pretraining/DraftKV/official-4B-1.7B/stage2_openhermes/train/last.pt
+reconstruction_data: outputs/pretraining/DraftKV/official-4B-1.7B/stage1_reconstruction/data
+training:
+  # Upstream Stage-3 defaults.
+  max_mc_updates: 4000
+  mc_updates_per_replay: 4
+  microbatch: 2
+  grad_accum: 8
+  eval_batch_size: 8
+  projector_lr: 0.0001
+  gate_lr: 0.0005
+  protection_weight: 0.1
+  protection_tolerance: 0.1
+  eval_every_mc_updates: 250
+  log_every_mc_updates: 10
+  max_reconstruction_nll_increase: 0.10
+  min_reconstruction_gap_fraction: 0.90
+  max_receiver_length: 1280
+  max_sharer_length: 1792
+  derangement_seed: 71031
+  seed: 31847
+runtime:
+  gpu: 0
+  device: cuda:0
+output:
+  root: outputs/posttraining/DraftKV/shared-official

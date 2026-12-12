@@ -1,0 +1,27 @@
+recipe: recipe.KITE.recipe:Recipe
+agents:
+  planner: &id001
+    model: models/Qwen3-4B
+    device: cuda:0
+    dtype: bfloat16
+    options:
+      chat_template_kwargs:
+        enable_thinking: false
+    class: recipe.KITE.recipe:KeyLayerAgent
+  critic: *id001
+  refiner: *id001
+  receiver: *id001
+options:
+  workflow: sequential
+  benchmark: null
+  seed: 42
+  max_new_tokens: 2048
+  sender_tokens: 2048
+  temperature: 0.6
+  top_p: 0.95
+  latent_steps: 40
+  selected:
+  - 0
+seed: 42
+calibration_data: data/calibration/KITE/medqa300-gsm8k50-s42.jsonl
+calibration_scope: {model: Qwen3-4B, seed: 42, protocol: model-wide-medqa300-gsm8k50}

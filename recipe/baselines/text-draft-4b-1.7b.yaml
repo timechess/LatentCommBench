@@ -1,0 +1,12 @@
+# Draft-KV's two-agent shared-input workflow with text instead of projected draft KV.
+protocol: no-thinking
+seed: 42
+warmup: 1
+batch_size: 32
+max_batch_tokens: 0
+recipe: recipe.baselines.recipe:Text
+options: {max_new_tokens: 2048, sender_tokens: 512, sender_temperature: 0}
+matrix:
+  settings: [shared]
+  pairs: [4B-1.7B]
+  workflow: fusion

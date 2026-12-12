@@ -1,0 +1,13 @@
+protocol: no-thinking
+seed: 42
+warmup: 1
+batch_size: 32
+max_batch_tokens: 0
+recipe: recipe.KVComm.recipe:Recipe
+options: {max_new_tokens: 2048, sender_tokens: 2048, selected: [0]}
+matrix:
+  settings: [private]
+  receiver_class: recipe.KVComm.recipe:SparseAgent
+  receiver_options: {shift_back: false}
+  private_protocol: private-two-senders-no-question-qa-prefix
+  calibration: {scope: benchmark, seed: 42}

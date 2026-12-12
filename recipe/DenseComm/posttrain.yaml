@@ -1,0 +1,48 @@
+recipe: recipe.DenseComm.recipe:Recipe
+agents:
+  sender:
+    model: models/Qwen3-4B
+    device: cuda:0
+    dtype: bfloat16
+    options:
+      chat_template_kwargs:
+        enable_thinking: false
+  receiver:
+    model: models/Qwen3-1.7B
+    device: cuda:0
+    dtype: bfloat16
+    options:
+      chat_template_kwargs:
+        enable_thinking: false
+options:
+  workflow: fusion
+  benchmark: null
+  seed: 0
+  max_new_tokens: 1152
+  sender_tokens: 2048
+  temperature: 0
+  top_p: 1
+  expansion: 16
+  context_mode: mixed  # Phase II mixes aware/unaware receiver prompts with p=0.5 (paper Eq. 8)
+seed: 42
+training:
+  lr: 0.0001
+  weight_decay: 0.01
+  grad_clip: 1.0
+  micro_batch: 1
+  effective_batch: 16
+  schedule: linear
+  warmup_steps: 61
+  max_input_tokens: 2048
+  answer_tokens: 1152
+  validation_seed: 42
+  eval_every: 256
+  generation_samples: 0
+  selection_metric: total
+  objective: answer
+  epochs: 4
+  save_optimizer: true
+shared_data: data/posttrain/arc-receiver-guided
+runtime:
+  gpus: 1,4
+initial_checkpoint: auto
